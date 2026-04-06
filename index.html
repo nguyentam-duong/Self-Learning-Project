@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Luxe Nails Studio</title>
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav class="fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+
+    <!-- Logo -->
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:var(--rose)">
+        <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="white" stroke-width="1.5">
+          <path d="M12 2C8 2 5 6 5 10c0 5 7 12 7 12s7-7 7-12c0-4-3-8-7-8z"/>
+          <circle cx="12" cy="10" r="2.5" fill="white" stroke="none"/>
+        </svg>
+      </div>
+      <span class="serif font-light text-xl tracking-wide" style="color:var(--deep)">Luxe Nails</span>
+    </div>
+
+    <!-- Desktop Links -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#about"    class="nav-link">About</a>
+      <a href="#gallery"  class="nav-link">Gallery</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#reviews"  class="nav-link">Reviews</a>
+      <a href="#contact"  class="nav-link">Contact</a>
+    </div>
+
+    <!-- Book Now Button -->
+    <a href="#contact" class="hidden md:inline-block btn-primary">Book Now</a>
+
+    <!-- Hamburger -->
+    <button class="md:hidden flex flex-col gap-1.5 p-1" onclick="toggleMenu()">
+      <span class="block w-6 h-0.5" style="background:var(--deep)"></span>
+      <span class="block w-6 h-0.5" style="background:var(--deep)"></span>
+      <span class="block w-4 h-0.5" style="background:var(--deep)"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="md:hidden px-6 pb-5 pt-2" style="background:rgba(253,246,240,0.97)">
+    <div class="flex flex-col gap-5">
+      <a href="#about"    class="nav-link" onclick="toggleMenu()">About</a>
+      <a href="#gallery"  class="nav-link" onclick="toggleMenu()">Gallery</a>
+      <a href="#services" class="nav-link" onclick="toggleMenu()">Services</a>
+      <a href="#reviews"  class="nav-link" onclick="toggleMenu()">Reviews</a>
+      <a href="#contact"  class="nav-link" onclick="toggleMenu()">Contact</a>
+      <a href="#contact"  class="btn-primary text-center" onclick="toggleMenu()">Book Now</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero-bg min-h-screen flex items-center pt-20">
+  <!-- Decorative Circles -->
+  <div class="hero-circle w-96 h-96" style="right:-5%; top:5%"></div>
+  <div class="hero-circle w-64 h-64" style="right:15%; bottom:10%"></div>
+  <div class="hero-circle w-32 h-32" style="left:5%; bottom:25%"></div>
+
+  <div class="max-w-6xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-12 items-center relative z-10">
+
+    <!-- Text -->
+    <div class="fade-up">
+      <p class="section-label mb-6">Est. 2024 · Toronto, ON</p>
+      <h1 class="text-6xl md:text-7xl font-light leading-tight mb-6" style="color:var(--dark)">
+        Where Nails<br/>
+        <em class="font-light" style="color:var(--rose)">Become Art</em>
+      </h1>
+      <div class="gold-line mb-6"></div>
+      <p class="text-sm font-light leading-relaxed mb-10 max-w-md" style="color:rgba(42,26,24,0.7)">
+        A luxury nail studio devoted to precision, artistry, and self-care. Every detail is considered — from the polish on your fingertips to the calm of our space.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#services" class="btn-primary">Explore Services</a>
+        <a href="#gallery"  class="btn-outline">View Gallery</a>
+      </div>
+    </div>
+
+    <!-- Hero Image Collage -->
+    <div class="fade-up relative hidden md:flex justify-center items-center" style="transition-delay:0.2s">
+      <div class="grid grid-cols-2 gap-3 max-w-sm">
+        <div class="gallery-card col-span-1" style="height:220px; border-radius:120px 8px 8px 8px;">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&q=80" alt="Nail art" />
+        </div>
+        <div class="gallery-card col-span-1" style="height:140px; margin-top:50px; border-radius:8px 8px 120px 8px;">
+          <img src="https://images.unsplash.com/photo-1604902396830-aca29e19b067?w=400&q=80" alt="Nail design" />
+        </div>
+        <div class="gallery-card col-span-1" style="height:140px; border-radius:8px 120px 8px 8px; margin-top:-30px;">
+          <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=400&q=80" alt="Manicure" />
+        </div>
+        <div class="gallery-card col-span-1" style="height:200px; border-radius:8px 8px 8px 120px; margin-top:-10px;">
+          <img src="./images/nail3.jpg" alt="Gel nails" />
+        </div>
+      </div>
+      <!-- Floating Badge -->
+      <div class="absolute -bottom-4 -left-4 bg-white shadow-xl px-5 py-4 rounded" style="border-left:3px solid var(--gold)">
+        <p class="section-label text-xs mb-1">Happy Clients</p>
+        <p class="serif text-2xl font-light" style="color:var(--deep)">2,400+</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section id="about" class="py-28 px-6" style="background:#fdf6f0">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+
+    <div class="fade-up">
+      <p class="section-label mb-4">Our Story</p>
+      <h2 class="text-5xl font-light mb-6 leading-tight" style="color:var(--dark)">
+        Crafted with<br/><em style="color:var(--rose)">Care & Passion</em>
+      </h2>
+      <div class="gold-line mb-6"></div>
+      <p class="text-sm font-light leading-relaxed mb-4" style="color:rgba(42,26,24,0.7)">
+        Luxe Nails Studio was born from a love of beauty and a dedication to craft. We believe every client deserves an experience that feels personal, luxurious, and completely their own.
+      </p>
+      <p class="text-sm font-light leading-relaxed mb-8" style="color:rgba(42,26,24,0.7)">
+        Our team of skilled nail artists brings years of training and a passion for the latest trends — from minimalist elegance to intricate nail art — all executed with professional-grade products that are safe, long-lasting, and gorgeous.
+      </p>
+      <div class="flex gap-10">
+        <div>
+          <p class="serif text-4xl font-light" style="color:var(--rose)">8+</p>
+          <p class="text-xs tracking-widest uppercase font-light mt-1" style="color:var(--deep)">Years Experience</p>
+        </div>
+        <div style="width:1px; background:rgba(201,163,110,0.3)"></div>
+        <div>
+          <p class="serif text-4xl font-light" style="color:var(--rose)">15</p>
+          <p class="text-xs tracking-widest uppercase font-light mt-1" style="color:var(--deep)">Expert Artists</p>
+        </div>
+        <div style="width:1px; background:rgba(201,163,110,0.3)"></div>
+        <div>
+          <p class="serif text-4xl font-light" style="color:var(--rose)">50+</p>
+          <p class="text-xs tracking-widest uppercase font-light mt-1" style="color:var(--deep)">Services Offered</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fade-up grid grid-cols-2 gap-3" style="transition-delay:0.15s">
+      <div class="gallery-card" style="height:280px; border-radius:100px 8px 8px 8px">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&q=80" alt="Studio"/>
+      </div>
+      <div class="flex flex-col gap-3">
+        <div class="gallery-card" style="height:130px; border-radius:8px 100px 8px 8px">
+          <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=500&q=80" alt="Nails"/>
+        </div>
+        <div class="gallery-card" style="height:130px; border-radius:8px 8px 100px 8px">
+          <img src="./images/nail5.jpg" alt="Art"/>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════ GALLERY ═══════════════ -->
+<section id="gallery" class="py-28 px-6" style="background:var(--blush)">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-16 fade-up">
+      <p class="section-label mb-4">Our Work</p>
+      <h2 class="text-5xl font-light" style="color:var(--dark)">Nail Art <em style="color:var(--rose)">Gallery</em></h2>
+      <div class="gold-line mx-auto mt-5"></div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 fade-up" style="transition-delay:0.1s">
+      <div class="gallery-card md:col-span-2 md:row-span-2" style="height:340px; border-radius:8px">
+        <img src="./images/nail5.jpg" alt="Gel art"/>
+        <div class="gallery-overlay"><p class="serif text-white text-lg font-light">Gel Art Collection</p></div>
+      </div>
+      <div class="gallery-card" style="height:165px">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&q=80" alt="French"/>
+        <div class="gallery-overlay"><p class="serif text-white text-sm font-light">French Tips</p></div>
+      </div>
+      <div class="gallery-card" style="height:165px">
+        <img src="./images/nail1.jpg" alt="Classic"/>
+        <div class="gallery-overlay"><p class="serif text-white text-sm font-light">Classic Manicure</p></div>
+      </div>
+      <div class="gallery-card" style="height:165px">
+        <img src="./images/nail3.jpg" alt="Ombre"/>
+        <div class="gallery-overlay"><p class="serif text-white text-sm font-light">Ombre Fade</p></div>
+      </div>
+      <div class="gallery-card" style="height:165px">
+        <img src="./images/nail4.jpg" alt="Floral"/>
+        <div class="gallery-overlay"><p class="serif text-white text-sm font-light">Floral Design</p></div>
+      </div>
+      <div class="gallery-card col-span-2" style="height:165px">
+        <img src="https://images.unsplash.com/photo-1604902396830-aca29e19b067?w=700&q=80" alt="Gems"/>
+        <div class="gallery-overlay"><p class="serif text-white text-lg font-light">Crystal & Gem Set</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section id="services" class="py-28 px-6" style="background:#fdf6f0">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-16 fade-up">
+      <p class="section-label mb-4">What We Offer</p>
+      <h2 class="text-5xl font-light" style="color:var(--dark)">Our <em style="color:var(--rose)">Services</em></h2>
+      <div class="gold-line mx-auto mt-5"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="service-card p-8 fade-up" style="transition-delay:0s">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center mb-5" style="background:var(--blush)">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--rose)">
+            <path d="M7 3l5 18M2 9h20" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-light mb-3" style="color:var(--dark)">Classic Manicure</h3>
+        <p class="text-sm font-light leading-relaxed mb-6" style="color:rgba(42,26,24,0.65)">Shape, buff, cuticle care, hand massage, and your choice of regular polish in any color from our premium collection.</p>
+        <div class="flex justify-between items-center pt-4" style="border-top:1px solid rgba(201,163,110,0.2)">
+          <span class="serif text-2xl font-light" style="color:var(--rose)">$30</span>
+          <span class="text-xs tracking-wide uppercase font-light" style="color:var(--gold)">~45 min</span>
+        </div>
+      </div>
+
+      <div class="service-card p-8 fade-up" style="transition-delay:0.1s">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center mb-5" style="background:var(--blush)">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--rose)">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-light mb-3" style="color:var(--dark)">Gel Manicure</h3>
+        <p class="text-sm font-light leading-relaxed mb-6" style="color:rgba(42,26,24,0.65)">Long-lasting gel polish cured under UV light. Chip-free for up to 3 weeks. Includes base coat, color, and top coat.</p>
+        <div class="flex justify-between items-center pt-4" style="border-top:1px solid rgba(201,163,110,0.2)">
+          <span class="serif text-2xl font-light" style="color:var(--rose)">$50</span>
+          <span class="text-xs tracking-wide uppercase font-light" style="color:var(--gold)">~60 min</span>
+        </div>
+      </div>
+
+      <div class="service-card p-8 fade-up" style="transition-delay:0.2s">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center mb-5" style="background:var(--blush)">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--rose)">
+            <path d="M12 2l3 7h7l-6 4.5 2.5 7L12 17l-6.5 3.5 2.5-7L2 9h7z"/>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-light mb-3" style="color:var(--dark)">Nail Art Design</h3>
+        <p class="text-sm font-light leading-relaxed mb-6" style="color:rgba(42,26,24,0.65)">Custom hand-painted designs, florals, geometrics, gems, and more. Prices vary by complexity. Free consultation included.</p>
+        <div class="flex justify-between items-center pt-4" style="border-top:1px solid rgba(201,163,110,0.2)">
+          <span class="serif text-2xl font-light" style="color:var(--rose)">$15+</span>
+          <span class="text-xs tracking-wide uppercase font-light" style="color:var(--gold)">per design</span>
+        </div>
+      </div>
+
+      <div class="service-card p-8 fade-up" style="transition-delay:0.3s">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center mb-5" style="background:var(--blush)">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--rose)">
+            <path d="M4 6h16M4 12h16M4 18h7" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-light mb-3" style="color:var(--dark)">Acrylic Full Set</h3>
+        <p class="text-sm font-light leading-relaxed mb-6" style="color:rgba(42,26,24,0.65)">Full acrylic extension set for added length and strength. Includes shaping, polish application, and finishing.</p>
+        <div class="flex justify-between items-center pt-4" style="border-top:1px solid rgba(201,163,110,0.2)">
+          <span class="serif text-2xl font-light" style="color:var(--rose)">$70</span>
+          <span class="text-xs tracking-wide uppercase font-light" style="color:var(--gold)">~90 min</span>
+        </div>
+      </div>
+
+      <div class="service-card p-8 fade-up" style="transition-delay:0.4s">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center mb-5" style="background:var(--blush)">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--rose)">
+            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+            <path d="M8 12s1.5 2 4 2 4-2 4-2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-light mb-3" style="color:var(--dark)">Pedicure Deluxe</h3>
+        <p class="text-sm font-light leading-relaxed mb-6" style="color:rgba(42,26,24,0.65)">Foot soak, exfoliation, callus treatment, nail shaping, cuticle care, extended massage, and polish of your choice.</p>
+        <div class="flex justify-between items-center pt-4" style="border-top:1px solid rgba(201,163,110,0.2)">
+          <span class="serif text-2xl font-light" style="color:var(--rose)">$65</span>
+          <span class="text-xs tracking-wide uppercase font-light" style="color:var(--gold)">~75 min</span>
+        </div>
+      </div>
+
+      <div class="service-card p-8 fade-up" style="transition-delay:0.5s">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center mb-5" style="background:var(--blush)">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--rose)">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </div>
+        <h3 class="text-2xl font-light mb-3" style="color:var(--dark)">Spa Combo Package</h3>
+        <p class="text-sm font-light leading-relaxed mb-6" style="color:rgba(42,26,24,0.65)">Gel manicure + deluxe pedicure bundled together. Our most popular package — perfect for a full self-care day.</p>
+        <div class="flex justify-between items-center pt-4" style="border-top:1px solid rgba(201,163,110,0.2)">
+          <span class="serif text-2xl font-light" style="color:var(--rose)">$105</span>
+          <span class="text-xs tracking-wide uppercase font-light" style="color:var(--gold)">Save $10</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ REVIEWS ═══════════════ -->
+<section id="reviews" class="py-28 px-6" style="background:var(--blush)">
+  <div class="max-w-6xl mx-auto">
+
+    <div class="text-center mb-16 fade-up">
+      <p class="section-label mb-4">Client Love</p>
+      <h2 class="text-5xl font-light" style="color:var(--dark)">What They <em style="color:var(--rose)">Say</em></h2>
+      <div class="gold-line mx-auto mt-5"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="review-card p-8 fade-up" style="transition-delay:0s">
+        <div class="stars text-lg mb-4">★★★★★</div>
+        <p class="serif text-lg font-light italic leading-relaxed mb-6" style="color:var(--dark)">"I've been coming here for two years and every single visit is perfection. My nails always last three weeks without a chip."</p>
+        <div class="flex items-center gap-3" style="border-top:1px solid rgba(201,163,110,0.2);padding-top:1rem">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-medium" style="background:var(--rose)">S</div>
+          <div>
+            <p class="text-sm font-medium" style="color:var(--dark)">Sophie L.</p>
+            <p class="text-xs font-light" style="color:rgba(122,74,69,0.6)">Regular Client</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card p-8 fade-up" style="transition-delay:0.12s">
+        <div class="stars text-lg mb-4">★★★★★</div>
+        <p class="serif text-lg font-light italic leading-relaxed mb-6" style="color:var(--dark)">"The nail art they created for my wedding was absolutely stunning. Everyone asked about my nails all night. Worth every penny!"</p>
+        <div class="flex items-center gap-3" style="border-top:1px solid rgba(201,163,110,0.2);padding-top:1rem">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-medium" style="background:var(--rose)">M</div>
+          <div>
+            <p class="text-sm font-medium" style="color:var(--dark)">Maya K.</p>
+            <p class="text-xs font-light" style="color:rgba(122,74,69,0.6)">Bride Client</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card p-8 fade-up" style="transition-delay:0.24s">
+        <div class="stars text-lg mb-4">★★★★★</div>
+        <p class="serif text-lg font-light italic leading-relaxed mb-6" style="color:var(--dark)">"The spa combo package is a dream. Clean, relaxing atmosphere, and the staff genuinely cares about your comfort. My go-to monthly treat."</p>
+        <div class="flex items-center gap-3" style="border-top:1px solid rgba(201,163,110,0.2);padding-top:1rem">
+          <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-medium" style="background:var(--rose)">J</div>
+          <div>
+            <p class="text-sm font-medium" style="color:var(--dark)">Jessica T.</p>
+            <p class="text-xs font-light" style="color:rgba(122,74,69,0.6)">Monthly Member</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Rating Summary -->
+    <div class="mt-12 text-center fade-up" style="transition-delay:0.3s">
+      <p class="stars text-3xl mb-2">★★★★★</p>
+      <p class="serif text-5xl font-light mb-1" style="color:var(--deep)">4.9</p>
+      <p class="text-xs tracking-widest uppercase font-light" style="color:rgba(122,74,69,0.6)">Based on 340+ Google Reviews</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section id="contact" class="py-28 px-6" style="background:#fdf6f0">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16">
+
+    <!-- Info -->
+    <div class="fade-up">
+      <p class="section-label mb-4">Get In Touch</p>
+      <h2 class="text-5xl font-light mb-6 leading-tight" style="color:var(--dark)">
+        Visit <em style="color:var(--rose)">Our Studio</em>
+      </h2>
+      <div class="gold-line mb-8"></div>
+
+      <div class="space-y-6">
+        <div class="flex gap-4 items-start">
+          <div class="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center" style="background:var(--blush)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--rose)">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs tracking-widest uppercase font-light mb-1" style="color:var(--gold)">Address</p>
+            <p class="text-sm font-light leading-relaxed" style="color:var(--dark)">123 Queen Street West<br/>Toronto, ON M5H 2M9</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 items-start">
+          <div class="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center" style="background:var(--blush)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--rose)">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.6 19.79 19.79 0 01.07 2.02 2 2 0 012.05 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs tracking-widest uppercase font-light mb-1" style="color:var(--gold)">Phone</p>
+            <a href="tel:+14165550199" class="text-sm font-light" style="color:var(--dark)">(416) 555-0199</a>
+          </div>
+        </div>
+
+        <div class="flex gap-4 items-start">
+          <div class="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center" style="background:var(--blush)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--rose)">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs tracking-widest uppercase font-light mb-1" style="color:var(--gold)">Email</p>
+            <a href="mailto:hello@luxenails.ca" class="text-sm font-light" style="color:var(--dark)">hello@luxenails.ca</a>
+          </div>
+        </div>
+
+        <div class="flex gap-4 items-start">
+          <div class="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center" style="background:var(--blush)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--rose)">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs tracking-widest uppercase font-light mb-1" style="color:var(--gold)">Hours</p>
+            <p class="text-sm font-light leading-relaxed" style="color:var(--dark)">Mon – Fri: 9 AM – 8 PM<br/>Sat – Sun: 10 AM – 6 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="fade-up" style="transition-delay:0.15s">
+      <div class="p-8 md:p-10" style="background:rgba(255,255,255,0.7);border:1px solid rgba(201,163,110,0.2)">
+        <h3 class="serif text-2xl font-light mb-6" style="color:var(--dark)">Send a Message</h3>
+
+        <form onsubmit="handleSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="section-label block mb-2 text-xs">First Name</label>
+              <input type="text" placeholder="Anna" class="form-input" required />
+            </div>
+            <div>
+              <label class="section-label block mb-2 text-xs">Last Name</label>
+              <input type="text" placeholder="Smith" class="form-input" required />
+            </div>
+          </div>
+          <div>
+            <label class="section-label block mb-2 text-xs">Email Address</label>
+            <input type="email" placeholder="you@email.com" class="form-input" required />
+          </div>
+          <div>
+            <label class="section-label block mb-2 text-xs">Phone (optional)</label>
+            <input type="tel" placeholder="(416) 000-0000" class="form-input" />
+          </div>
+          <div>
+            <label class="section-label block mb-2 text-xs">Service Interested In</label>
+            <select class="form-input" style="cursor:pointer">
+              <option value="">Select a service…</option>
+              <option>Classic Manicure — $30</option>
+              <option>Gel Manicure — $50</option>
+              <option>Nail Art Design — $15+</option>
+              <option>Acrylic Full Set — $70</option>
+              <option>Pedicure Deluxe — $65</option>
+              <option>Spa Combo Package — $105</option>
+            </select>
+          </div>
+          <div>
+            <label class="section-label block mb-2 text-xs">Message</label>
+            <textarea placeholder="Tell us about your appointment request…" rows="4" class="form-input resize-none"></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full">Send Message</button>
+        </form>
+
+        <div id="success-msg" class="hidden text-center py-6">
+          <p class="serif text-2xl font-light mb-2" style="color:var(--rose)">Thank you! ✨</p>
+          <p class="text-sm font-light" style="color:rgba(42,26,24,0.7)">We'll be in touch within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="py-12 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <div class="flex items-center gap-3">
+      <div class="w-7 h-7 rounded-full flex items-center justify-center" style="background:var(--rose)">
+        <svg viewBox="0 0 24 24" fill="none" class="w-3.5 h-3.5" stroke="white" stroke-width="1.5">
+          <path d="M12 2C8 2 5 6 5 10c0 5 7 12 7 12s7-7 7-12c0-4-3-8-7-8z"/>
+          <circle cx="12" cy="10" r="2.5" fill="white" stroke="none"/>
+        </svg>
+      </div>
+      <span class="serif font-light text-lg tracking-wide" style="color:rgba(245,217,208,0.85)">Luxe Nails Studio</span>
+    </div>
+    <p class="text-xs font-light text-center" style="color:rgba(245,217,208,0.4)">© 2026 Luxe Nails Studio · Toronto, ON · All rights reserved</p>
+    <div class="flex gap-5">
+      <a href="#" class="text-xs tracking-widest uppercase font-light" style="color:rgba(245,217,208,0.4)">Instagram</a>
+      <a href="#" class="text-xs tracking-widest uppercase font-light" style="color:rgba(245,217,208,0.4)">Facebook</a>
+      <a href="#" class="text-xs tracking-widest uppercase font-light" style="color:rgba(245,217,208,0.4)">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Custom JavaScript -->
+<script src="./js/main.js"></script>
+
+</body>
+</html>
